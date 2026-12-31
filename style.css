@@ -1,0 +1,59 @@
+:root{color-scheme:light dark;--bg:#f4f6f3;--card:#fff;--ink:#1d2b26;--sub:#5c6b64;--line:#d5ddd7;--main:#1f6b4f;--on:#fff;--soft:#e3efe8;--bad:#b3372f;--badsoft:#fae9e7}
+@media(prefers-color-scheme:dark){:root{--bg:#121916;--card:#1c2521;--ink:#e8efeb;--sub:#9dafa6;--line:#35423c;--main:#6fc7a2;--on:#10201a;--soft:#22382f;--bad:#f09a92;--badsoft:#3b2422}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif}
+#app{max-width:520px;min-height:100dvh;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{touch-action:manipulation;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:48px;padding:8px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--main);border-color:var(--main);color:var(--on);font-weight:700;width:100%;min-height:54px}
+.plain{border:0;background:none;color:var(--main);padding:8px}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:28px 0 8px}
+p{margin:0}.sub{color:var(--sub);font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.today{margin-top:12px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.today .big{font-size:32px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.today .primary{margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;text-align:center}
+.stats b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stats div+div{border-left:1px solid var(--line)}
+.topics{border-top:1px solid var(--line)}
+.topic{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 2px}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--main)}
+.bar.low i{background:var(--bad)}
+/* 出題 */
+.q{flex:1;padding-bottom:12px}
+.qtext{white-space:pre-line;font-size:17px;margin:8px 0 14px}
+.sheet{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-top:2px solid var(--ink)}
+.sheet>div{padding:6px;min-width:0}.sheet>div+div{border-left:2px solid var(--ink)}
+.sheet h3{margin:0 0 4px;font-size:13px;text-align:center;font-weight:600}
+.row{padding:4px 0;border-bottom:1px solid var(--line)}
+.cell{display:block;width:100%;min-height:44px;padding:4px 8px;border-radius:6px;text-align:left;line-height:1.3;overflow-wrap:anywhere;background:var(--bg)}
+.cell+.cell{margin-top:4px;text-align:right;font-variant-numeric:tabular-nums}
+.cell.empty{color:var(--sub)}
+.cell.on{border-color:var(--main);box-shadow:0 0 0 1px var(--main);background:var(--soft)}
+.add{width:100%;border:0;background:none;color:var(--main);min-height:44px;font-size:14px;padding:4px}
+.pad{position:sticky;bottom:0;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.choices button{min-height:44px;padding:4px 6px;font-size:15px;line-height:1.3}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.keys button{font-size:20px;padding:4px;min-height:46px}
+.keys .next{grid-row:span 2;font-size:16px;background:var(--soft);color:var(--main);font-weight:700}
+.act{display:flex;gap:8px;margin-top:10px}.act .primary{flex:2;min-height:48px}.act button{flex:1}
+/* 結果 */
+.mark{font-size:22px;font-weight:700;color:var(--main);margin-top:8px}.mark.ng{color:var(--bad)}
+.ans p{line-height:1.4;overflow-wrap:anywhere;padding:6px 2px;border-bottom:1px solid var(--line)}
+.ans p b{display:block;text-align:right;font-variant-numeric:tabular-nums}
+.mine{background:var(--badsoft)}
+.why{background:var(--soft);border-radius:10px;padding:12px 14px}
+.reasons{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.reasons li{padding:5px 0;border-bottom:1px solid var(--line)}
+.set{display:block;margin:18px 0}.set span{display:block;font-weight:600}
+.set input,.set select{width:100%;min-height:48px;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.stack{display:grid;gap:8px}.danger{color:var(--bad)}
+.missed{margin:12px 0;padding:0;list-style:none}.missed li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;width:max-content;max-width:90vw;visibility:hidden;z-index:9}
+#toast.show{visibility:visible}
